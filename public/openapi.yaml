@@ -428,12 +428,14 @@ paths:
       operationId: getHtmlReport
       tags: [Results]
       summary: Download HTML report
+      deprecated: true
       description: |
         A ZIP holding the HTML report (`report.html`) with the screenshots, videos
         and logs of the latest attempt of every test in the upload.
 
-        `getReportBundle` gives the same ZIP, built and served by DeviceCloud's
-        CDN instead of the API, and is the recommended way to download it.
+        Deprecated: removal is targeted for 1 March 2027, subject to change based
+        on usage. Use `getReportBundle` instead. Every response carries
+        `Deprecation`, `Sunset` and `Link` headers.
       parameters:
         - $ref: '#/components/parameters/UploadId'
       responses:
@@ -444,6 +446,12 @@ paths:
               description: '`attachment; filename="report-<uploadId>.zip"`'
               schema:
                 type: string
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
+            Link:
+              $ref: '#/components/headers/DeprecationLink'
           content:
             application/zip:
               schema:
@@ -466,6 +474,7 @@ paths:
       operationId: downloadArtifacts
       tags: [Results]
       summary: Download artifacts
+      deprecated: true
       description: |
         A ZIP of the upload's logs, screenshots and videos. Each test's files sit in
         a folder named after its result ID (`<resultId>/logs/`,
@@ -479,9 +488,10 @@ paths:
         The ZIP is streamed as it is built. An error after streaming starts ends
         the download early, leaving a truncated ZIP.
 
-        `getArtifactsBundle` gives the same ZIP, with the same `results` and
-        `resultId` filters, built and served by DeviceCloud's CDN instead of the
-        API. It is the recommended way to download it.
+        Deprecated: removal is targeted for 1 March 2027, subject to change based
+        on usage. Use `getArtifactsBundle` instead, which takes the same `results`
+        and `resultId` filters. Every response carries `Deprecation`, `Sunset` and
+        `Link` headers.
       parameters:
         - $ref: '#/components/parameters/UploadId'
       requestBody:
@@ -500,6 +510,12 @@ paths:
               description: '`attachment; filename="artifacts.zip"`'
               schema:
                 type: string
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
+            Link:
+              $ref: '#/components/headers/DeprecationLink'
           content:
             application/zip:
               schema:
@@ -3567,6 +3583,23 @@ components:
       description: Seconds to wait before retrying.
       schema:
         type: integer
+    Deprecation:
+      description: |
+        The endpoint is deprecated (RFC 9745): `@` and the Unix time it was
+        deprecated at.
+      schema:
+        type: string
+      example: '@1795564800'
+    Sunset:
+      description: When the endpoint is targeted for removal (RFC 8594), as an HTTP date.
+      schema:
+        type: string
+      example: Mon, 01 Mar 2027 00:00:00 GMT
+    DeprecationLink:
+      description: Where the replacement is documented.
+      schema:
+        type: string
+      example: <https://docs.devicecloud.dev/rest-api/results#download-zips-through-the-cdn>; rel="deprecation"
   responses:
     Forbidden:
       description: |

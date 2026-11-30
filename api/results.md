@@ -135,8 +135,8 @@ curl https://api.devicecloud.dev/results/7e12345f-eb12-12ec-a30b-bb1234f1d12a/re
 
 ## Download HTML report
 
-::: tip
-We recommend [Download ZIPs through the CDN](#download-zips-through-the-cdn) instead: `report-bundle` gives the same ZIP, built and served by our CDN.
+::: warning
+This endpoint is deprecated. We're targeting its removal on **1 March 2027**, subject to change based on usage, and its responses carry `Deprecation` and `Sunset` headers. Use [Download ZIPs through the CDN](#download-zips-through-the-cdn) instead: `report-bundle` gives the same ZIP.
 :::
 
 Returns a ZIP containing the HTML report together with the screenshots, videos and logs of every test in an upload (the latest attempt of each). An upload with no results in your team answers HTTP `404`.
@@ -157,8 +157,8 @@ curl https://api.devicecloud.dev/results/7e12345f-eb12-12ec-a30b-bb1234f1d12a/ht
 
 ## Download artifacts
 
-::: tip
-We recommend [Download ZIPs through the CDN](#download-zips-through-the-cdn) instead: `artifacts-bundle` gives the same ZIP, with the same `results` and `resultId` filters, built and served by our CDN.
+::: warning
+This endpoint is deprecated. We're targeting its removal on **1 March 2027**, subject to change based on usage, and its responses carry `Deprecation` and `Sunset` headers. Use [Download ZIPs through the CDN](#download-zips-through-the-cdn) instead: `artifacts-bundle` gives the same ZIP and takes the same `results` and `resultId` filters.
 :::
 
 Returns a zip file containing logs, screenshots, and videos. Filter to all results or failing only. Each test's files sit in a folder named after its result ID (`<resultId>/logs/`, `<resultId>/screenshots/`, `<resultId>/videos/`), and a merged JUnit `report.xml` covering the whole upload is added at the root — see [Artifact Archive Structure](../artifacts/artifacts.md#artifact-archive-structure).
@@ -198,7 +198,7 @@ curl -X POST https://api.devicecloud.dev/results/7e12345f-eb12-12ec-a30b-bb1234f
 
 ## Download ZIPs through the CDN
 
-Gets the artifacts ZIP or the HTML report ZIP from DeviceCloud's CDN, which builds it. It takes two requests: one to the API for a signed manifest, then one to the CDN with that manifest, which answers with the ZIP. The ZIPs have the same layout as the [HTML report](#download-html-report) and [artifacts](#download-artifacts) downloads (see [Artifact Archive Structure](../artifacts/artifacts.md#artifact-archive-structure)). This is the recommended way to download them, and the one the `dcd` CLI uses: the CDN builds and serves the ZIP, so a large download doesn't have to pass through the API.
+Gets the artifacts ZIP or the HTML report ZIP from DeviceCloud's CDN, which builds it. It takes two requests: one to the API for a signed manifest, then one to the CDN with that manifest, which answers with the ZIP. The ZIPs have the same layout as the [HTML report](#download-html-report) and [artifacts](#download-artifacts) downloads, which they replace (see [Artifact Archive Structure](../artifacts/artifacts.md#artifact-archive-structure)). The `dcd` CLI downloads them this way: the CDN builds and serves the ZIP, so a large download doesn't have to pass through the API.
 
 ### 1. Get a manifest
 
