@@ -19,6 +19,7 @@ Every result about a session includes a `session` block, so the agent never need
 | `state` | `queued`, `provisioning`, `ready`, `active` or `needs_human` while it's open. Once it has ended: `released` (stopped, or ended for another reason), `expired` (it reached a time limit or the spend cap) or `failed` (the device failed) |
 | `release_reason` | Why the session ended, once it has: `user_stop`, `idle_timeout`, `max_duration`, `queue_timeout`, `spend_cap`, `needs_human_timeout`, `runner_error`, `heartbeat_lost` or `other` |
 | `platform`, `model` | The device, such as `ios` and `iphone-16-ios-26.5` |
+| `os_version`, `locale` | The OS version on its own: the iOS version, such as `26.5`, or the Android API level, such as `36`. And the locale the device was set to, such as `de_DE`, or `null` when none was given and the device keeps its default |
 | `client_label` | Who is driving, such as `claude-code` |
 | `started_by` | Who started the session: `email` when a person did, or `key_name` when an API key did, its `client_label`, and whether it was you (`you`: you, or the API key you're using) and this connection (`this_client`) |
 | `created_at`, `started_at`, `released_at` | When the session was asked for, got its device, and ended |
