@@ -24,10 +24,11 @@ curl https://api.devicecloud.dev/ip-addresses
 
 ```json
 {
-  "updatedAt": "2026-07-06",
+  "updatedAt": "2026-12-03",
   "ipAddresses": [
     "46.17.215.144",
     "46.17.215.145",
+    "46.17.215.138",
     "83.217.174.249"
   ],
   "ranges": [
