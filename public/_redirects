@@ -51,3 +51,19 @@
 
 # Deprecations & Removals moved to its own Product Lifecycle section (Nov 2026).
 /devices/deprecations-and-removals             /product-lifecycle/deprecations-and-removals                         301
+
+# The legal pages moved to the marketing site (Dec 2026), at the same paths. The console,
+# old emails and signed agreements link here, so keep these. The .md lines cover the
+# Markdown copies the build used to serve; the splat sends anything else to the list.
+/legal/terms-and-conditions                    https://devicecloud.dev/legal/terms-and-conditions/                  301
+/legal/terms-and-conditions.md                 https://devicecloud.dev/legal/terms-and-conditions/                  301
+/legal/privacy-policy                          https://devicecloud.dev/legal/privacy-policy/                        301
+/legal/privacy-policy.md                       https://devicecloud.dev/legal/privacy-policy/                        301
+/legal/refund-policy                           https://devicecloud.dev/legal/refund-policy/                         301
+/legal/refund-policy.md                        https://devicecloud.dev/legal/refund-policy/                         301
+/legal/service-level-agreements                https://devicecloud.dev/legal/service-level-agreements/              301
+/legal/service-level-agreements.md             https://devicecloud.dev/legal/service-level-agreements/              301
+/legal/open-source-notices                     https://devicecloud.dev/legal/open-source-notices/                   301
+/legal/open-source-notices.md                  https://devicecloud.dev/legal/open-source-notices/                   301
+/legal                                         https://devicecloud.dev/legal/                                       301
+/legal/*                                       https://devicecloud.dev/legal/                                       301

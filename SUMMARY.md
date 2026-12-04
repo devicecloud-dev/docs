@@ -102,11 +102,3 @@
 
 * [Support Policy](getting-started/support-policy.md)
 * [Deprecations & Removals](getting-started/deprecations.md)
-
-## Legal
-
-* [Terms & Conditions](legal/terms-and-conditions.md)
-* [Privacy Policy](legal/privacy-policy.md)
-* [Refund Policy](legal/refund-policy.md)
-* [Service Level Agreements](legal/service-level-agreements.md)
-* [Open Source Notices](legal/open-source-notices.md)
