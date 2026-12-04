@@ -107,7 +107,7 @@ Yes. `dcd mcp`, the Model Context Protocol server built into the CLI, lets Claud
 
 ### How do I get support?
 
-Every account gets community and team support via [Discord](https://discord.gg/gm3mJwcNw8), and you can also email [support@devicecloud.dev](mailto:support@devicecloud.dev). We aim to respond to urgent queries within four hours, during our support hours. Max and Enterprise customers both receive priority email support and Enterprise customers have direct access to the team via Slack Connect. See [Service Level Agreements](legal/service-level-agreements.md) for response times and support hours.
+Every account gets community and team support via [Discord](https://discord.gg/gm3mJwcNw8), and you can also email [support@devicecloud.dev](mailto:support@devicecloud.dev). We aim to respond to urgent queries within four hours, during our support hours. Max and Enterprise customers both receive priority email support and Enterprise customers have direct access to the team via Slack Connect. See [Service Level Agreements](https://devicecloud.dev/legal/service-level-agreements/) for response times and support hours.
 
 ::: info
 Question not answered here? Ask in our [Discord](https://discord.gg/gm3mJwcNw8) or email [support@devicecloud.dev](mailto:support@devicecloud.dev) and we'll be happy to help.
