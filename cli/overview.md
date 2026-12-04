@@ -27,6 +27,8 @@ npm install -g @devicecloud.dev/dcd
 ```
 ::::
 
+The installers and `dcd upgrade` check each release's signature before they install it. See [Verifying CLI Downloads](../security/verifying-cli-downloads.md).
+
 In CI, you can skip a separate install step and run the CLI directly with `npx`:
 
 ```bash
@@ -109,6 +111,7 @@ The standalone binary installers also read these:
 | `DCD_VERSION` | Install a specific version instead of the latest stable release, e.g. `5.14.0` |
 | `DCD_BETA` | Set to `1` to install the latest beta |
 | `DCD_INSTALL_DIR` | Where to install the binary (default `~/.dcd/bin`, or `$env:USERPROFILE\.dcd\bin` on Windows) |
+| `DCD_REQUIRE_SIGNATURE` | Set to `1` to stop rather than install when the release signature can't be checked, for example because `openssl` isn't installed. See [Verifying CLI Downloads](../security/verifying-cli-downloads.md#when-the-installer-can-t-check-the-signature) |
 
 ```bash
 curl -fsSL https://get.devicecloud.dev/install.sh | DCD_VERSION=5.14.0 sh
