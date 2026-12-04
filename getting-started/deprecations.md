@@ -22,7 +22,7 @@ Removal dates are targets, subject to change based on usage.
 
 `dcd live` is deprecated too, with no removal date set. Use [`dcd device`](../cli/dcd-device.md) instead.
 
-Uploads without envelope encryption are deprecated, with no date set yet for refusing them. Only out-of-date `dcd` CLIs still send them, and their runs print a warning that says so. Upgrade the CLI (`npm install -g @devicecloud.dev/dcd@latest`), and update the pin if your CI pins a version. See [Data Encryption](../security/security-overview.md#data-encryption).
+Uploads without envelope encryption are deprecated, with no date set yet for refusing them. That means any upload the CLI doesn't encrypt before sending: one from an out-of-date `dcd` CLI run with `--no-encrypt` or `DCD_ENCRYPT=0`, or from a CLI that doesn't apply envelope encryption at all. The current CLI always applies it and ignores both settings. Runs that upload without it print a warning that says so. Upgrade the CLI (`npm install -g @devicecloud.dev/dcd@latest`), and update the pin if your CI pins a version. See [Data Encryption](../security/security-overview.md#data-encryption).
 
 ## Recently removed
 
