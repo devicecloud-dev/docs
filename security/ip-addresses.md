@@ -12,6 +12,7 @@ The DeviceCloud test runner IP addresses are listed below. Add these to your fir
 | --- | --- | --- |
 | `46.17.215.144/32` | Android, iOS | Test runner egress |
 | `46.17.215.145/32` | Android, iOS | Test runner egress |
+| `46.17.215.138/32` | Android, iOS | Test runner egress |
 | `83.217.174.249/32` | Android, iOS | Test runner egress |
 
 ## Automate your allowlist
@@ -26,4 +27,4 @@ The response includes a flat `ipAddresses` array (for simple consumers) and a st
 
 See the [IP Addresses API reference](../api/ip-addresses.md) for the full response schema and examples.
 
-_List last changed: 2026-07-06._
+_List last changed: 2026-12-03._
