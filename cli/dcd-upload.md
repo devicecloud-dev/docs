@@ -2,7 +2,7 @@
 
 Upload an app binary to DeviceCloud and get back a binary ID. Use the binary ID in subsequent `dcd cloud` runs to skip re-uploading the same binary.
 
-DeviceCloud deduplicates binaries by SHA checksum — if you upload the same binary twice, the existing ID is returned and no upload occurs. An envelope-encrypted upload is only matched against your earlier envelope-encrypted uploads, so a binary you previously uploaded with `--no-encrypt` is uploaded once more the first time it's envelope-encrypted.
+DeviceCloud deduplicates binaries by SHA checksum — if you upload the same binary twice, the existing ID is returned and no upload occurs. An envelope-encrypted upload is only matched against your earlier envelope-encrypted uploads, so a binary you previously uploaded without envelope encryption is uploaded once more the first time it's envelope-encrypted.
 
 ```bash
 dcd upload <appFile> [flags]
@@ -22,7 +22,7 @@ dcd upload <appFile> [flags]
 | `--api-url <url>` | API base URL. Defaults to the environment you logged in to with `dcd login`, otherwise `https://api.devicecloud.dev` |
 | `--app-url <url>` | Signed URL to an Expo iOS build (`.tar.gz`), used instead of `<appFile>`. The archive is downloaded and extracted automatically |
 | `--ignore-sha-check` | Force re-upload even if a binary with the same SHA already exists |
-| `--encrypt` / `--no-encrypt` | Envelope encryption is on by default: the binary is encrypted on your machine before upload, with its own key. Pass `--no-encrypt` (or set `DCD_ENCRYPT=0`) to turn it off; the upload is still encrypted in transit. See [Data Encryption](../security/security-overview.md#data-encryption) |
+| `--encrypt` / `--no-encrypt` | Ignored. Envelope encryption is always on: the binary is encrypted on your machine before upload, with its own key. `--no-encrypt` (and `DCD_ENCRYPT=0`) print a warning and change nothing. See [Data Encryption](../security/security-overview.md#data-encryption) |
 | `--json` | Output the binary ID as JSON |
 | `--debug` | Enable verbose debug logging |
 
