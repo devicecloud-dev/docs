@@ -97,7 +97,7 @@ Every command except the `dcd mcp` server takes `--json`, which prints one JSON 
 |----------|-------------|
 | `DEVICE_CLOUD_API_KEY` | API key to use when `--api-key` isn't passed. Takes precedence over a `dcd login` session |
 | `DCD_CONFIG_DIR` | Directory for the `dcd login` session file (default `$XDG_CONFIG_HOME/dcd`, or `~/.dcd`) |
-| `DCD_ENCRYPT` | `dcd cloud`, `dcd upload`, `dcd device` (when it uploads a local build) and the MCP server apply envelope encryption to the app binary, flows and `--env` values on your machine before upload by default. Set to `0` to turn it off, the same as passing `--no-encrypt`; uploads are still encrypted in transit. A flag on the command line takes precedence |
+| `DCD_ENCRYPT` | Ignored. `dcd cloud`, `dcd upload`, `dcd device` (when it uploads a local build) and the MCP server always apply envelope encryption to the app binary, flows and `--env` values on your machine before upload. Setting it to `0` prints a warning and changes nothing |
 | `DCD_TELEMETRY_DISABLED` | Set to `1` to turn off [telemetry](#telemetry) |
 | `DCD_API_URL` | MCP server only. The API base URL to use (CLI commands take `--api-url` instead) |
 | `DCD_MCP_READONLY` | MCP server only. Set to `1` to offer only the tools that change nothing, the same as `dcd mcp --read-only` (see [Read-only mode](../mcp/connect.md#read-only-mode)) |

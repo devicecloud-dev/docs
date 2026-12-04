@@ -53,7 +53,7 @@ iOS runs need a simulator build. Device builds (`.ipa`) and Android App Bundles 
 
 ### SHA Hash Checking
 
-By default, DeviceCloud checks the SHA hash of your binary to avoid redundant uploads (it will automatically work out the app-binary-id for you). Envelope-encrypted uploads (the default) are only matched against your earlier envelope-encrypted uploads, so a binary you previously uploaded with `--no-encrypt` is uploaded once more the first time it's envelope-encrypted. To override:
+By default, DeviceCloud checks the SHA hash of your binary to avoid redundant uploads (it will automatically work out the app-binary-id for you). Envelope-encrypted uploads are only matched against your earlier envelope-encrypted uploads, so a binary you previously uploaded without envelope encryption is uploaded once more the first time it's envelope-encrypted. To override:
 
 ```bash
 dcd cloud --app-file ./app.apk flows/ --ignore-sha-check
