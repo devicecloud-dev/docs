@@ -56,6 +56,10 @@ DeviceCloud uses Paddle, our Merchant of Record, to handle payments. You enter c
 
 All code and configurations deployed inside DeviceCloud undergo a thorough code control process, which includes security considerations. All code is written or reviewed by UK-based employees.
 
+## CLI Releases
+
+Standalone releases of the `dcd` CLI are signed with ECDSA P-256 and ML-DSA-65 keys. `dcd upgrade` and the install scripts check the signature before they install a release. See [Verifying CLI Downloads](verifying-cli-downloads.md).
+
 ## IT security policies
 
 These are the internal security policies DeviceCloud follows to protect data and systems.
