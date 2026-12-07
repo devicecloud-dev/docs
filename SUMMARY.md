@@ -57,6 +57,7 @@
 * [Overview](cli/overview.md)
 * [Cloud](cli/dcd-cloud.md)
 * [Status](cli/dcd-status.md)
+* [Retry](cli/dcd-retry.md)
 * [Artifacts](cli/dcd-artifacts.md)
 * [Upload](cli/dcd-upload.md)
 * [List](cli/dcd-list.md)
