@@ -27,6 +27,18 @@ You can also retry tests from the [console](https://console.devicecloud.dev/resu
 
 With the [DeviceCloud GitHub App](../ci-cd/github-checks.md), a failed check also has a **Re-run failed tests** button.
 
+## Retrying from the CLI
+
+[`dcd retry`](../cli/dcd-retry.md) does the same from your terminal or a script. Pass an upload ID to retry its failed tests, add `--flow` to retry just one flow, or pass a result ID to retry one result:
+
+```bash
+dcd retry --upload-id <upload-id>
+dcd retry --upload-id <upload-id> --flow login
+dcd retry --result-id <result-id>
+```
+
+These retries are free too, and run in the same upload as the original test.
+
 ## Seeing every attempt
 
 A test's final status is the status of its last attempt. In the console, pick an earlier attempt from the attempt menu on the result. [Artifacts](../artifacts/artifacts.md) keep each attempt in its own folder, while `report.xml` covers only the last attempt of each flow.
