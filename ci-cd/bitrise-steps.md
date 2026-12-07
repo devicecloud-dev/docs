@@ -88,10 +88,10 @@ For the devices and OS versions you can pass, and which combinations work, see [
 
 | Input | Key | Default | Description |
 |---|---|---|---|
-| Report Format | `report` | — | `junit` or `html`. `html-detailed` and `allure` are deprecated, see [Report formats](../artifacts/artifacts.md#report-formats). |
+| Report Format | `report` | — | `junit` or `html`. `html-detailed` and `allure` were removed on 7 December 2026, see [Report formats](../artifacts/artifacts.md#report-formats). |
 | JUnit Report Path | `junit_path` | `./report.xml` | Where to save the JUnit report. |
 | HTML Report Path | `html_path` | `./report.zip` | Where to save the HTML report, a ZIP of the report and its files. |
-| Allure Report Path | `allure_path` | `./report.html` | Where to save the Allure report. |
+| Allure Report Path | `allure_path` | — | Ignored: Allure reports were removed on 7 December 2026. |
 | Download Artifacts | `download_artifacts` | — | `ALL` or `FAILED`: download the logs, screenshots and videos as a ZIP. With the default `artifacts_path`, the step also unzips them into `$BITRISE_DEPLOY_DIR`. |
 | Artifacts Path | `artifacts_path` | `./artifacts.zip` | Where to save the artifacts ZIP. |
 | JSON Output | `json` | `false` | Print the results as JSON. The step still fails a failed run. |

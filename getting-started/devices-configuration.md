@@ -102,7 +102,6 @@ A run that sets only the device runs on iOS 26, so a device that doesn't offer i
 | `iphone-18-pro`     | iPhone 18 Pro              | 1206 x 2622 | 27                 |
 | `iphone-air`        | iPhone Air                 | 1260 x 2736 | 26, 27             |
 | `iphone-17`         | iPhone 17                  | 1206 x 2622 | 26, 27             |
-| `iphone-16-pro`     | iPhone 16 Pro (deprecated) | 1206 x 2622 | 18, 26, 27         |
 | `iphone-16`         | iPhone 16                  | 1179 x 2556 | 18, 26, 27         |
 | `iphone-14`         | iPhone 14                  | 1170 x 2532 | 18                 |
 | `ipad-pro-m5-13`    | iPad Pro 13-inch (M5)      | 2064 x 2752 | 26, 27             |
@@ -110,11 +109,7 @@ A run that sets only the device runs on iOS 26, so a device that doesn't offer i
 
 iPad and iPhone Duo runs are billed at the Advanced iOS rate, see [pricing](../billing/test-run-billing.md).
 
-::: warning
-iPhone 16 Pro is deprecated and we're targeting removal on 7 December 2026; this is subject to change based on usage. Runs that target it will be rejected once it's removed, so move them to `iphone-16` (the default), `iphone-17`, `iphone-air`, `iphone-18-pro` or `iphone-18-pro-max`.
-:::
-
-iPhone 16 Pro Max was removed on 9 November 2026, and runs that target it are rejected. Move them to one of the devices above. `iphone-18-pro` and `iphone-18-pro-max` run iOS 27 only, so pass `--ios-version 27` with them.
+iPhone 16 Pro was removed on 7 December 2026, and iPhone 16 Pro Max on 9 November 2026. Runs that target either are rejected. Move them to one of the devices above: `iphone-16` (the default) offers the same iOS versions. `iphone-18-pro` and `iphone-18-pro-max` run iOS 27 only, so pass `--ios-version 27` with them.
 
 iPhone 15, iPhone 16 Plus and iPad Pro (6th Generation) were removed on 2 November 2026.
 
