@@ -115,7 +115,7 @@ Attach Git and pull request metadata to a run. These values are displayed in the
 | `--html-path <path>` | Output path for the HTML report (requires `--report html`). The HTML report downloads as a ZIP, so use a `.zip` path such as `./report.zip` |
 | `--allure-path <path>` | Ignored: Allure reports were removed on 7 December 2026. Still accepted, so existing pipelines keep working |
 | `--download-artifacts <ALL\|FAILED>` | Download test artifacts after completion (see [Artifacts](../artifacts/artifacts.md)) |
-| `--artifacts-path <path>` | Output path for the artifacts zip (default `./artifacts.zip`). Requires `--download-artifacts` |
+| `--artifacts-path <path>` | Output path for the artifacts zip (default `./artifacts.zip`). A folder, either one that exists or a path ending in `/`, gets `artifacts.zip` inside it. Requires `--download-artifacts` |
 | `--debug` | Enable verbose debug logging |
 
 ## JSON output

@@ -51,11 +51,11 @@ Download a completed run's artifacts zip (videos, logs and screenshots) to local
 |-----------|------|-------------|
 | `uploadId` | string | **Required.** UUID of the upload to download artifacts for |
 | `type` | `ALL` \| `FAILED` | Which tests to include artifacts for (default `ALL`) |
-| `artifactsPath` | string | Where to write the artifacts zip (default `./artifacts.zip`). A relative path is from the server's working directory, which your MCP client chooses, so prefer an absolute path |
+| `artifactsPath` | string | Where to write the artifacts zip (default `./artifacts.zip`): a file path, or a folder to put `artifacts.zip` in. It must be inside the server's working directory, which your MCP client chooses. A relative path is from there. The server refuses a path outside it, such as `/tmp`, and never replaces a file it did not write |
 | `resultId` | integer | Only this result's artifacts: its flow's first attempt and every retry, on that one device. Can't be combined with `flow` |
 | `flow` | string | Only this flow's artifacts, by its file path (`flows/login.yaml`), file name or name (`login`). When it matches several results, for example one per device, the download fails with a warning that lists their IDs to pass as `resultId`. Can't be combined with `resultId` |
 | `report` | `junit` \| `html` | Also download a formatted report of this type. `allure` was removed on 7 December 2026 and gives no report, see [Report formats](../artifacts/artifacts.md#report-formats) |
-| `reportPath` | string | Where to write the report (defaults by type: `report.xml` for `junit`, `report.zip` for `html`). The `html` report is a ZIP. It follows the same rules as `artifactsPath` |
+| `reportPath` | string | Where to write the report (defaults by type: `report.xml` for `junit`, `report.zip` for `html`). The `html` report is a ZIP. Like `artifactsPath`, it must be inside the working directory |
 
 Returns `{ uploadId, artifactsPath, reportPath, warnings }`. A **non-empty `warnings` array means a download could not be produced** — most often because the run has no results yet. An empty array means success. See [Artifacts & Downloads](../artifacts/artifacts.md) and [Report formats](../artifacts/artifacts.md#report-formats).
 
