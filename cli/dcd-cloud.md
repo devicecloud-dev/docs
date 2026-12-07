@@ -110,10 +110,10 @@ Attach Git and pull request metadata to a run. These values are displayed in the
 | `--json-file` | Write JSON results to a file (`<upload_id>_dcd.json` by default). Exits `0` even if the test run fails; infrastructure errors still exit `1`. Also turns on `--quiet` |
 | `--json-file-name <name>` | Custom name (or relative path) for the JSON file. Requires `--json-file` |
 | `--dry-run` | Simulate the run without uploading or triggering a test — useful for debugging workflow issues |
-| `--report <format>`, `--format` | Generate and download a report. Options: `junit`, `html`, `html-detailed`, `allure`. `html-detailed` and `allure` are deprecated, and we're targeting their removal on 7 December 2026. After that, runs that pass them still run (see [Report formats](../artifacts/artifacts.md#report-formats)) |
+| `--report <format>`, `--format` | Generate and download a report. Options: `junit`, `html`. `html-detailed` and `allure` were removed on 7 December 2026. Runs that still pass them run: `html-detailed` gives the HTML report and `allure` gives none (see [Report formats](../artifacts/artifacts.md#report-formats)) |
 | `--junit-path <path>` | Output path for the JUnit report (requires `--report junit`) |
-| `--html-path <path>` | Output path for the HTML report (requires `--report html` or `html-detailed`). The HTML report downloads as a ZIP, so use a `.zip` path such as `./report.zip` |
-| `--allure-path <path>` | Output path for the Allure report (requires `--report allure`). Deprecated, along with `allure` |
+| `--html-path <path>` | Output path for the HTML report (requires `--report html`). The HTML report downloads as a ZIP, so use a `.zip` path such as `./report.zip` |
+| `--allure-path <path>` | Ignored: Allure reports were removed on 7 December 2026. Still accepted, so existing pipelines keep working |
 | `--download-artifacts <ALL\|FAILED>` | Download test artifacts after completion (see [Artifacts](../artifacts/artifacts.md)) |
 | `--artifacts-path <path>` | Output path for the artifacts zip (default `./artifacts.zip`). Requires `--download-artifacts` |
 | `--debug` | Enable verbose debug logging |

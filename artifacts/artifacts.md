@@ -55,7 +55,7 @@ See the [`dcd artifacts` reference](../cli/dcd-artifacts.md) for the full flag l
 
 ### From the Console
 
-Each test result in the [DeviceCloud console](https://console.devicecloud.dev) has a download menu with the files for that result: `commands.json`, the Maestro log, Maestro stdout and stderr, the logcat (Android), the HTML, JUnit and Allure reports (when the run generated them; Allure is deprecated, see [Deprecations & Removals](../getting-started/deprecations.md)), the app binary (APK or APP build) and the workspace. Videos and screenshots are shown on the result page; to download them in bulk, use `--download-artifacts` or `dcd artifacts`.
+Each test result in the [DeviceCloud console](https://console.devicecloud.dev) has a download menu with the files for that result: `commands.json`, the Maestro log, Maestro stdout and stderr, the logcat (Android), the HTML and JUnit reports (when the run generated them), the app binary (APK or APP build) and the workspace. Videos and screenshots are shown on the result page; to download them in bulk, use `--download-artifacts` or `dcd artifacts`.
 
 ## Artifact Archive Structure
 
@@ -105,13 +105,13 @@ Each [retry](../advanced/retry-strategies.md#seeing-every-attempt) attempt gets 
 
 DeviceCloud supports the standard Maestro report formats: JUnit and HTML.
 
-::: warning
-`allure` and `html-detailed` are deprecated. We're targeting their removal on **7 December 2026**, subject to change based on usage. Once they're removed, runs that pass them still run and don't fail:
+::: info
+`allure` and `html-detailed` were removed on **7 December 2026**. Runs that still pass them run and don't fail:
 
 - `--report html-detailed` gets the standard HTML report.
 - `--report allure` gets no report.
 
-To move now, use `--report html` or `--report junit`.
+Use `--report html` or `--report junit` instead.
 :::
 
 ### Available Reports
@@ -120,19 +120,18 @@ We support the following report types:
 
 - `junit`
 - `html`
-- `html-detailed` (deprecated, removal targeted for 7 December 2026)
-- `allure` (deprecated, removal targeted for 7 December 2026)
 
 You can enable each report using `--report <type>`. `--format` is an alias for `--report`.
 
 The CLI will automatically download the report to your working directory for you after the run finishes. To change the download path, use the flag for that report format:
 
 - `--junit-path <path>` (default `./report.xml`)
-- `--html-path <path>` (default `./report.zip`, applies to `html` and `html-detailed`)
-- `--allure-path <path>` (default `./report.html`)
+- `--html-path <path>` (default `./report.zip`)
+
+`--allure-path` is still accepted, so existing pipelines keep working, but it's ignored: there's no Allure report to save.
 
 ::: info
-The `html` and `html-detailed` reports are downloaded as a ZIP archive (the report plus its screenshots, videos and logs). Unzip it to view the report.
+The `html` report is downloaded as a ZIP archive (the report plus its screenshots, videos and logs). Unzip it to view the report.
 :::
 
 (`--artifacts-path` is a separate flag that sets the download path for the artifacts zip and requires `--download-artifacts`.)
@@ -143,13 +142,9 @@ The `html` and `html-detailed` reports are downloaded as a ZIP archive (the repo
 
 JUnit reports are XML-based and are generally the standard format for CI/CD reports.
 
-#### HTML and HTML-Detailed
+#### HTML
 
-HTML reports are human-readable and provide a summary of a test run, including failure screenshots. Both are delivered as a ZIP containing the report and the files it links to. Detailed reports add the test steps to everything in a standard HTML report. `html-detailed` is deprecated: once it's removed (targeted for 7 December 2026), it gives the standard HTML report.
-
-#### Allure
-
-Allure reports are HTML-based and are downloaded as a single, self-contained HTML file. Allure is deprecated, and we're targeting its removal on 7 December 2026. Once it's removed, runs that pass `--report allure` get no report. Use `html` or `junit` instead.
+HTML reports are human-readable and provide a summary of a test run, including failure screenshots. They're delivered as a ZIP containing the report and the files it links to.
 
 ## Retention
 
