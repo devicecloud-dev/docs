@@ -1,5 +1,5 @@
 ---
-description: "The devices, OS versions, Maestro versions, report formats, runner types and API endpoints DeviceCloud is retiring, when, and what to move to, plus what was removed recently."
+description: "The devices, OS versions, Maestro versions, report formats, runner types, API endpoints and upload formats DeviceCloud is retiring, when, and what to move to, plus what was removed recently."
 ---
 
 # Deprecations & Removals
@@ -19,6 +19,8 @@ Removal dates are targets, subject to change based on usage.
 | `GET /results/:uploadId/html-report` and `POST /results/:uploadId/download` | REST API endpoints | 1 March 2027 | `report-bundle` and `artifacts-bundle`, see [Download ZIPs through the CDN](../api/results.md#download-zips-through-the-cdn). The `dcd` CLI already uses them |
 
 `dcd live` is deprecated too, with no removal date set. Use [`dcd device`](../cli/dcd-device.md) instead.
+
+Uploads without envelope encryption are deprecated, with no date set yet for refusing them. That means any upload the CLI doesn't encrypt before sending: one from an out-of-date `dcd` CLI run with `--no-encrypt` or `DCD_ENCRYPT=0`, or from a CLI that doesn't apply envelope encryption at all. The current CLI always applies it and ignores both settings. Runs that upload without it print a warning that says so. Upgrade the CLI (`npm install -g @devicecloud.dev/dcd@latest`), and update the pin if your CI pins a version. See [Data Encryption](../security/security-overview.md#data-encryption).
 
 ## Recently removed
 
