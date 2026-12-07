@@ -28,7 +28,7 @@ Pass exactly one of `--download-artifacts` or `--report`.
 | Flag | Description |
 |------|-------------|
 | `--download-artifacts <ALL\|FAILED>` | Download a zip of logs, screenshots, and videos. `ALL` includes every test; `FAILED` includes only failed tests. Mutually exclusive with `--report` |
-| `--artifacts-path <path>` | Output path for the artifacts zip (default: `./artifacts.zip`). Requires `--download-artifacts` |
+| `--artifacts-path <path>` | Output path for the artifacts zip (default: `./artifacts.zip`). A folder, either one that exists or a path ending in `/`, gets `artifacts.zip` inside it. Requires `--download-artifacts` |
 | `--result-id <id>` | Download only one result's artifacts: that flow's first attempt and every retry, on that one device. Requires `--download-artifacts`. Mutually exclusive with `--flow` |
 | `--flow <file-or-name>` | Download only one flow's artifacts, by its file path (`flows/login.yaml`), file name (`login.yaml`) or name (`login`). If it matches more than one result, for example one per device in a [device matrix](../configuration/device-matrix.md), the command fails and lists the result IDs to pass to `--result-id`. Requires `--download-artifacts`. Mutually exclusive with `--result-id` |
 
