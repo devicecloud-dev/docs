@@ -37,7 +37,7 @@ dcd retry --upload-id <upload-id> --flow login
 dcd retry --result-id <result-id>
 ```
 
-These retries are free too, and run in the same upload as the original test.
+These retries are free too, and run in the same upload as the original test. If a test can't be retried, for example because its OS version is no longer supported, the command tells you why.
 
 ## Seeing every attempt
 
