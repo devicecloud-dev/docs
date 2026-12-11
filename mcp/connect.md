@@ -131,4 +131,4 @@ Files an agent names this way, and those `dcd_download_artifacts` writes, must b
 
 ## Read-only mode
 
-`dcd_run_cloud_test` starts a test run, which is billable. For an agent that should only look, add `--read-only` after `mcp` in the arguments, or set `DCD_MCP_READONLY=1`. The server then leaves out every tool that changes anything, including the device tools that start, drive or stop a device. `dcd_download_artifacts` stays, because it only writes files on your machine.
+`dcd_run_cloud_test` starts a test run, which is billable, and `dcd_retry_test` runs failed tests again. For an agent that should only look, add `--read-only` after `mcp` in the arguments, or set `DCD_MCP_READONLY=1`. The server then leaves out every tool that changes anything, including the device tools that start, drive or stop a device. `dcd_download_artifacts` stays, because it only writes files on your machine.
