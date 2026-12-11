@@ -62,7 +62,7 @@ Generic Tablet and Pixel 10 Pro Fold runs are billed at the Advanced Android rat
 The Pixel 10 Pro Fold starts unfolded; a flow can fold it, see [Foldable Devices](../configuration/foldable-devices.md).
 
 ::: warning
-Pixel 7 is deprecated and we're targeting removal on 14 December 2026. This date is subject to change based on usage.
+Pixel 7 is deprecated and we're targeting removal on 11 January 2027. This date is subject to change based on usage.
 :::
 
 Pixel 6 Pro, Pixel 7 Pro and Generic Tablet on API level 33 were removed on 26 October 2026.

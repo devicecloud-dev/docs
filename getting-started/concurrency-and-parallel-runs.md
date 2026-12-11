@@ -16,7 +16,7 @@ The `gpu1` runner type was removed on 9 November 2026. Runs that still pass it r
 :::
 
 ::: info
-Google Play runs are moving to `m1`, and then count towards the `m1` limit rather than `cpu1`. See [Deprecations & Removals](deprecations.md) for the date.
+Since 14 December 2026, Google Play runs use `m1` and count towards the `m1` limit rather than `cpu1`. See [Google Play APIs](../configuration/google-play-apis.md#apple-silicon-m1).
 :::
 
 The Pro plan has no Concurrency Protection, so during busy periods, when runner capacity is stretched, your tests may wait for a runner or run with less concurrency than your maximum.
@@ -25,7 +25,7 @@ Once you reach your maximum concurrency for a runner type, additional tests ente
 
 If you have a plan with Concurrency Protection, DeviceCloud will prioritise your jobs to ensure your minimum concurrency is met. On the Max plan, Concurrency Protection covers the standard runners only: iOS `default` and Android `cpu1`.
 
-Some accounts have a shared pool instead, shown in the console as **Standard — shared across iOS & Android**. Standard iOS (`default`) and Android (`cpu1`) runs then draw on one combined limit rather than a limit each.
+Some accounts have a shared pool instead, shown in the console as **Standard — shared across iOS & Android**. Standard iOS (`default`) and Android (`cpu1`) runs then draw on one combined limit rather than a limit each. Since 14 December 2026, Android `m1` runs, Google Play included, draw on it too.
 
 ## Enterprise Plans
 
