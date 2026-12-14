@@ -12,9 +12,7 @@ Removal dates are targets, subject to change based on usage.
 
 | Item | Kind | Target date | Move to |
 |------|------|-------------|---------|
-| Pixel 7 (`pixel-7`) | Android device | 14 December 2026 | `pixel-8` or `pixel-10` (`pixel-6` for API level 33). On Google Play, `pixel-8` keeps API level 34 |
-| Maestro 2.2.0 | Maestro version | 14 December 2026 | 2.6.1 or newer |
-| Google Play on `cpu1` | Runner type change | 14 December 2026 | Nothing: Google Play runs move to `m1` on their own. Test your app on `m1` first, see [Moving to Apple Silicon](../configuration/google-play-apis.md#moving-to-apple-silicon-m1) |
+| Pixel 7 (`pixel-7`) | Android device | 11 January 2027 | `pixel-8` or `pixel-10` (`pixel-6` for API level 33). On Google Play, `pixel-8` keeps API level 34 |
 | `POST /uploads/flow`, the flow upload that `dcd` CLI 4.x uses | REST API endpoint | 1 March 2027 | The latest `dcd` CLI: `npm install -g @devicecloud.dev/dcd@latest`. If your CI pins a 4.x version, update the pin too |
 | `GET /results/:uploadId/html-report` and `POST /results/:uploadId/download` | REST API endpoints | 1 March 2027 | `report-bundle` and `artifacts-bundle`, see [Download ZIPs through the CDN](../api/results.md#download-zips-through-the-cdn). The `dcd` CLI already uses them |
 
@@ -26,6 +24,8 @@ Uploads without envelope encryption are deprecated, with no date set yet for ref
 
 | Date | Removed |
 |------|---------|
+| 14 December 2026 | Maestro 2.2.0. Move to 2.6.1 or newer |
+| 14 December 2026 | Google Play on `cpu1`. Google Play runs moved to `m1` at the same price, except Pixel 7 on API level 34, see [Google Play APIs](../configuration/google-play-apis.md#apple-silicon-m1) |
 | 7 December 2026 | The `html-detailed` and `allure` report formats. Runs that still pass them run: `html-detailed` gives the HTML report and `allure` gives none, see [Report formats](../artifacts/artifacts.md#report-formats) |
 | 7 December 2026 | iPhone 16 Pro |
 | 24 November 2026 | iOS 17. iPhone 14 runs iOS 18 |

@@ -27,14 +27,14 @@ If your app or test struggles on the default runner types, try the options below
 | Runner Type | Platform | Host OS | Architecture | RAM   | CPU Cores | Notes |
 | ----------- | -------- | ------- | ------------ | ----- | --------- | ----- |
 | `m4`        | iOS      | MacOS   | M4           | 16 GB | 10        | |
-| `m1`        | Android  | MacOS   | M1           | 8 GB  | 8         | Apple Silicon (arm64). Google Play runs are moving here, see below. |
+| `m1`        | Android  | MacOS   | M1           | 8 GB  | 8         | Apple Silicon (arm64). Google Play runs here, see below. |
 
 ::: warning
 The `gpu1` runner type was removed on 9 November 2026. Android runs that still pass `--runner-type gpu1`, or set it with `DEVICECLOUD_OVERRIDE_RUNNER_TYPE`, run on `cpu1` instead, billed at the standard Android rate. They don't fail. On iOS, `gpu1` is still rejected. Stop passing `gpu1`: Android runs use `cpu1` by default, or you can pass `--runner-type cpu1`. See the [Support Policy](../getting-started/support-policy.md#runner-types) for more information.
 :::
 
 ::: info
-**Google Play runs are moving from `cpu1` to `m1`**, at the same price. See [Deprecations & Removals](../getting-started/deprecations.md) for the date.
+**Since 14 December 2026, Google Play runs use `m1`**, at the same price, whatever runner type they pass. Pixel 7 on API 34 still runs on `cpu1`. See [Google Play APIs](google-play-apis.md#apple-silicon-m1).
 :::
 
 ### Limitations
