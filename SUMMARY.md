@@ -7,6 +7,7 @@
 * [Quick Start](getting-started/quickstart.md)
 * [Authentication](getting-started/api-keys.md)
 * [Flows & Workspaces](getting-started/flows-and-workspaces.md)
+* [e2e Tests](getting-started/e2e-tests.md)
 * [Concurrency & Parallel Runs](getting-started/concurrency-and-parallel-runs.md)
 
 ## CI/CD Integration

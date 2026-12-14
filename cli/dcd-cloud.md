@@ -71,6 +71,8 @@ See [Authentication](../getting-started/api-keys.md) for the full picture.
 | `--metadata <key=value>`, `-m` | Arbitrary metadata to attach to the run (shown in the console). Repeat for multiple values |
 | `--name <name>` | Name for this upload (shown in the console) |
 | `--retry <n>` | Retry failed tests up to `n` times (free of charge). Max `2`: a higher value is reduced to `2` (see [Retry Strategies](../advanced/retry-strategies.md)) |
+| `--framework <framework>` | Experimental. The test framework to run: `maestro` (the default) or `e2e`. With `e2e`, give your e2e project in place of the flows: its folder, or a test file or folder inside it. Maestro-only flags are refused (see [e2e Tests](../getting-started/e2e-tests.md)) |
+| `--target <name>` | Experimental. With `--framework e2e`: the target of your e2e config to run, by name. Needed when the config has more than one target and none is named after the app's platform (`android` or `ios`) |
 
 ### GitHub / PR Context
 
@@ -194,4 +196,9 @@ dcd cloud flows/ --app-binary-id 67894274-b789-4c1e-80d4-da8998998999
 **Save results to JSON:**
 ```bash
 dcd cloud app.apk flows/ --json-file --json-file-name results.json
+```
+
+**Run an e2e project (experimental):**
+```bash
+dcd cloud --framework e2e app.apk ./my-e2e-project
 ```
