@@ -146,7 +146,7 @@ A retry costs nothing, but it starts a test on a device. So the tool is annotate
 
 Provide `uploadId` or `resultId`, not both. Without `flow`, `uploadId` retries each test in the upload whose latest attempt failed. If `flow` matches more than one flow file, or the flow's latest attempt didn't fail, the tool returns an error and retries nothing.
 
-Returns the same fields as [`dcd retry --json`](../cli/dcd-retry.md#json-output), plus `message` when nothing was retried:
+Returns:
 
 ```json
 {
@@ -160,7 +160,7 @@ Returns the same fields as [`dcd retry --json`](../cli/dcd-retry.md#json-output)
 
 - `retried` lists each test retried. `resultId` is the attempt that was retried and `retryResultId` is the new one. `name` is the flow file and `device` is the device and OS version it ran on, as `dcd_get_status` names them in `tests`. A `resultId` retry leaves out `name`, `device` and `uploadId`. `retried` is empty for an `uploadId` retry without `flow`, which gives only `retriedCount`.
 - `notRetried` lists each failed test the API skipped because it [can't be retried](../cli/dcd-retry.md#when-a-test-can-t-be-retried), with its `resultId`, `name`, `device` and `reason`. `notRetriedCount` counts them. If the API skipped every failed test, the tool returns an error that lists them instead.
-- If nothing in the upload failed, `retriedCount` is `0` and `message` says so. `dcd retry --json` has no `message`.
+- If nothing in the upload failed, `retriedCount` is `0` and `message` says so.
 
 ### Following a retry
 
