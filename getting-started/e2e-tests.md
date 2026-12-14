@@ -52,7 +52,7 @@ export default {
 ```
 
 * **Name each target after its platform** (`android`, `ios`). `dcd` then picks the target that matches the app you pass. With other names, pass `--target <name>`. A target's name can hold letters, digits, `.`, `_` and `-`.
-* **Set `app.bundleId`** to your app's bundle ID or package name. Leave `appPath` out: the app you pass to `dcd cloud` is already installed on the device when the test starts.
+* **Set `app.bundleId`** to your app's bundle ID or package name. An `appPath` isn't used on DeviceCloud: the app you pass to `dcd cloud` is already installed on the device when the test starts. If the file it points to is in the project, keep it out of the upload with `.gitignore`.
 
 ::: info
 The same config, run with `npx e2e run` on your own machine, starts DeviceCloud device sessions instead of a hosted run. That is a separate early-access feature and has to be turned on for your team first.
@@ -118,7 +118,7 @@ const apiUrl = process.env.API_URL;
 
 * `.env` files are not uploaded, so pass what the tests need with `-e`.
 * The values are also set while `dcd` lists your tests, in case your config reads them.
-* A few names are not passed on, because the runner or its shell sets them: `PATH`, `HOME`, `USER`, `LOGNAME`, `SHELL`, `TMPDIR`, `CI`, `NO_COLOR`, `E2E_TELEMETRY_DISABLED`, names starting with `DCD_E2E_`, and shell names such as `UID`. The test's log lists any that were left out.
+* A few names are not passed on, because the runner or its shell sets them: `PATH`, `HOME`, `USER`, `LOGNAME`, `SHELL`, `TMPDIR`, `CI`, `NO_COLOR`, `E2E_TELEMETRY_DISABLED`, `DCD_E2E_HOSTED`, `DCD_E2E_LEASE`, and shell names such as `UID`. The test's log lists any that were left out.
 * Values are masked as `***` in the test's log, reports and failure reason. A value needs 8 characters or more to be masked, or 5 when its name looks like a secret's (`PASSWORD`, `TOKEN` and so on). Videos and screenshots can't be masked, so don't type a secret into a visible field.
 
 ### Tests that use a model
