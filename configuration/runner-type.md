@@ -34,7 +34,7 @@ The `gpu1` runner type was removed on 9 November 2026. Android runs that still p
 :::
 
 ::: info
-**Since 14 December 2026, Google Play runs use `m1`**, at the same price, whatever runner type they pass. Pixel 7 on API 34 still runs on `cpu1`. See [Google Play APIs](google-play-apis.md#apple-silicon-m1).
+**Since 14 December 2026, Google Play runs use `m1`**, at the same price, whatever runner type they pass. See [Google Play APIs](google-play-apis.md#apple-silicon-m1).
 :::
 
 ### Limitations

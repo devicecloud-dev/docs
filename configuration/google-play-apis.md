@@ -57,7 +57,7 @@ Google Play APIs are available on these devices:
 
 `pixel-7` is deprecated. See [Deprecations & Removals](../getting-started/deprecations.md) for its removal date and what to move to.
 
-Google Play runs on the `m1` [runner type](runner-type.md) on `pixel-8` (API `34`) and `pixel-10` (API `36`, `37`). `pixel-7` on API `34` still runs on `cpu1`.
+Google Play runs on the `m1` [runner type](runner-type.md) on every device in the table.
 
 Pass the device and API level together on Google Play runs:
 
@@ -74,8 +74,6 @@ If only some flows opt in with `DEVICECLOUD_OVERRIDE_GOOGLE_PLAY`, those flows a
 On 14 December 2026, Google Play runs moved from x86 (`cpu1`) to Apple Silicon (`m1`) emulators, at the same price. You don't need to pass a runner type: a Google Play run goes to `m1` on its own, whether it comes from `--google-play`, `DEVICECLOUD_OVERRIDE_GOOGLE_PLAY` or a `:play` cell in a [device matrix](device-matrix.md).
 
 A Google Play run that still passes `--runner-type cpu1`, or sets `DEVICECLOUD_OVERRIDE_RUNNER_TYPE: cpu1`, runs on `m1` too, and the CLI prints a warning saying so. You can remove the runner type.
-
-The one exception is `pixel-7` on API `34`, which has no `m1` emulator and still runs on `cpu1`.
 
 ### What to check
 
