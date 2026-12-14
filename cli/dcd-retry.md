@@ -86,8 +86,8 @@ dcd retry --upload-id 7e12345f-eb12-12ec-a30b-bb1234f1d12a --flow onboarding
 ```
 ⏺ Retry
   ⎿ ✓ Retried 2 tests
-    ./login-test/onboarding.yaml · iPhone 16 18   new result 4502
-    ./login-test/onboarding.yaml · iPhone 16 26   new result 4503
+    ./login-test/onboarding.yaml · iPhone 16 - 18   new result 4502
+    ./login-test/onboarding.yaml · iPhone 16 - 26   new result 4503
 
 Follow it with: dcd status --upload-id 7e12345f-eb12-12ec-a30b-bb1234f1d12a
 ```
@@ -108,13 +108,13 @@ dcd retry --upload-id 7e12345f-eb12-12ec-a30b-bb1234f1d12a --flow onboarding --j
 {
   "retried": [
     {
-      "device": "iPhone 16 18",
+      "device": "iPhone 16 - 18",
       "name": "./login-test/onboarding.yaml",
       "resultId": 4500,
       "retryResultId": 4502
     },
     {
-      "device": "iPhone 16 26",
+      "device": "iPhone 16 - 26",
       "name": "./login-test/onboarding.yaml",
       "resultId": 4501,
       "retryResultId": 4503
@@ -150,7 +150,7 @@ dcd retry --upload-id 7e12345f-eb12-12ec-a30b-bb1234f1d12a --json
 
 | Field | Description |
 |-------|-------------|
-| `retried[]` | One entry per test retried: `resultId` is the attempt that was retried, and `retryResultId` is the new attempt. `name` is the flow file and `device` is the device and OS version it ran on. Both are left out with `--result-id`. Empty with `--upload-id` alone |
+| `retried[]` | One entry per test retried: `resultId` is the attempt that was retried, and `retryResultId` is the new attempt. `name` is the flow file and `device` is the device and OS version it ran on, as [`dcd status`](dcd-status.md) names it. Both are left out with `--result-id`. Empty with `--upload-id` alone |
 | `retriedCount` | How many tests were retried. `0` when there was nothing to retry |
 | `notRetried[]` | With `--upload-id` alone, one entry per failed test that couldn't be retried: its latest attempt's `resultId`, its `name` and `device`, and the `reason`. Empty when every failed test was retried. Left out when the upload had no failed tests, and with `--flow` or `--result-id` |
 | `notRetriedCount` | How many failed tests couldn't be retried. Only present when it's more than `0` |
