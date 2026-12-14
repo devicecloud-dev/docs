@@ -4,7 +4,7 @@ The REST API behind [Agent Devices](../mcp/agent-devices.md). The MCP tools call
 
 Device sessions are in a closed beta: contact support to have them turned on for your team. Until they are, starting a session answers `403` with `LIVE_NOT_ENABLED`.
 
-A session is billed from the moment a device is assigned to it until it ends, so stop it with `DELETE` as soon as you're done. It also ends after 5 minutes without a command, or when it reaches its maximum length. Reading a session doesn't count as a command: its status, `inspect`, screenshots and logs don't keep it open. An ended session is final. Commands to it answer `LIVE_SESSION_ENDED`, so start a new one. [Agent Devices](../mcp/agent-devices.md#pricing) has the price and the [limits](../mcp/agent-devices.md#limits).
+A session is billed from the moment a device is assigned to it until it ends, so stop it with `DELETE` as soon as you're done. It also ends after 5 minutes without a command, or when it reaches its maximum length. Reading a session doesn't count as a command: its status, `inspect`, screenshots and logs don't keep it open. To keep a session open without sending a command, such as while your test runner waits for its other devices, send [`keepalive`](#sessions). An ended session is final. Commands to it answer `LIVE_SESSION_ENDED`, so start a new one. [Agent Devices](../mcp/agent-devices.md#pricing) has the price and the [limits](../mcp/agent-devices.md#limits).
 
 A session is named by its `id` (for example `brave-teal-otter`) in every path. Its numeric `live_id` works too. Every successful response about a session includes a `session` block: its state, time and idle time left, cost so far, warnings and console link. [The tool reference](../mcp/agent-devices-tools.md#the-session-block) lists its fields. A successful `POST` answers `201`. Other successful requests answer `200`.
 
@@ -69,6 +69,7 @@ Starting a session answers `201` with its `session` block (some fields left out 
 | `POST /device/sessions` | Start a session. Body: `platform` (`ios` or `android`), and optionally `model`, `os`, `googlePlay`, `binaryUploadId`, `deviceLocale` (such as `de_DE`), `maxDurationMin`, `clientLabel`, `record` (default `true`) |
 | `GET /device/sessions` | Your team's open sessions: this connection's first, then yours, then the rest. `?all=true` adds those that ended in the last day. `?ended=true` lists ended sessions instead: see [History](#history) |
 | `GET /device/sessions/:id` | One session |
+| `POST /device/sessions/:id/keepalive` | Keep a session open without sending a command: its idle timer starts again. It still ends at its maximum length |
 | `DELETE /device/sessions/:id` | Stop a session and release the device. `?force=true` stops one [someone else started](#whose-session-it-is) |
 
 `model`, `os` and `googlePlay` take the values `GET /device/models` lists. Without them, you get the platform's default device. `maxDurationMin` is a whole number of minutes, from 1 up to your team's limit (60 unless support has lowered it), and defaults to that limit. `clientLabel` says who is driving, such as `claude-code`: up to 64 letters, digits, spaces and `. _ / -`, starting with a letter or digit.
@@ -85,7 +86,7 @@ A start can be refused before any device is assigned:
 
 Every session block has `started_by`: who started the session, as `email` for a person or `key_name` for an API key, with its `client_label`. `you` is `true` when you started it, and `this_client` when you started it from this connection. You are the person signed in (in the console, with `dcd login` or through an MCP sign-in), or the API key a request uses.
 
-A request that changes a session someone else started is refused with `409` and `LIVE_NOT_YOURS`, which names who started it. Someone else means another person, or another API key: a teammate's agent may be using that session. To change it anyway, send `"force": true` in the body of `run`, `install`, `launch`, `actions` and `request-human`, or `?force=true` on `DELETE`. Reading a session is never refused, and nor is a person in the console, who sees whose session it is.
+A request that changes a session someone else started is refused with `409` and `LIVE_NOT_YOURS`, which names who started it. Someone else means another person, or another API key: a teammate's agent may be using that session. To change it anyway, send `"force": true` in the body of `run`, `install`, `launch`, `actions`, `keepalive` and `request-human`, or `?force=true` on `DELETE`. Reading a session is never refused, and nor is a person in the console, who sees whose session it is.
 
 You can use your own session from another connection, such as a second agent or script with the same key. Its session block then carries a warning that you started it from another connection, in case that one is still using it. To name a connection, send `x-dcd-client-instance` on every request, with an id you choose: 8 to 128 letters, digits and `.`, `_`, `:` or `-`. A session started with it has `this_client: true` for requests that send the same id. `dcd mcp` and the hosted MCP server name their connections for you.
 
@@ -267,7 +268,7 @@ These endpoints have their own limits instead of the API's general one:
 | What | Limit |
 |---|---|
 | Commands (install, launch, actions, run, asking a person, handing back) | 60 a minute, per session |
-| Reads (status, inspect, screenshot, logs, a command's status, whether a person is needed, timeline, artifacts) | 240 a minute, per session |
+| Reads (status, inspect, screenshot, logs, a command's status, whether a person is needed, timeline, artifacts) and keepalives | 240 a minute, per session |
 | Session lists, device models and bundle uploads | 120 a minute, per team |
 | Starting a session | 10 a minute, per team |
 

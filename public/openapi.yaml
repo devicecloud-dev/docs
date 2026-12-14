@@ -1495,6 +1495,119 @@ paths:
         '429':
           $ref: '#/components/responses/LiveRateLimited'
 
+  /device/sessions/{id}/keepalive:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: The session id, such as `brave-teal-otter`. The numeric `live_id` works too.
+        schema:
+          type: string
+        example: brave-teal-otter
+    post:
+      tags: [Device sessions]
+      operationId: keepDeviceSessionOpen
+      summary: Keep a session open
+      description: >-
+        Starts the session's idle timer again without sending a command, as a command would. Use it while you
+        hold a session and send it no commands, such as while your test runner waits for its other devices:
+        a session ends after 5 minutes without a command, and reading it doesn't count. The session still
+        ends at its maximum length. Counts against the read rate limit. A session someone else started
+        answers 409 `LIVE_NOT_YOURS` unless the body has `force: true`.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KeepaliveRequest'
+            example: {}
+      responses:
+        '201':
+          description: The session after the keepalive. `idle_remaining_s` is the new idle window.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+              example:
+                session:
+                  id: brave-teal-otter
+                  live_id: 4182
+                  state: ready
+                  release_reason: null
+                  platform: android
+                  model: pixel-10-api-36
+                  os_version: '36'
+                  locale: null
+                  client_label: e2e
+                  created_at: '2026-11-10T14:00:00.000Z'
+                  started_at: '2026-11-10T14:00:21.000Z'
+                  released_at: null
+                  expires_at: '2026-11-10T15:00:21.000Z'
+                  queue: null
+                  time_remaining_s: 2841
+                  idle_remaining_s: 300
+                  cost_so_far_usd: 0.39
+                  last_crash: null
+                  install:
+                    binary_upload_id: 3f1c9a52-7d4e-4b8a-9c21-6e0f5a2b7d13
+                    status: installed
+                    error: null
+                  warnings: []
+                  monitor_url: https://console.devicecloud.dev/device/brave-teal-otter
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/LiveNotFound'
+        '409':
+          description: >-
+            `LIVE_SESSION_ENDED`: the session has ended (the body includes its `session` block, with
+            `release_reason`). An ended session is final: start a new one.
+            `LIVE_NOT_YOURS`: someone else started the session; send `force: true` to keep it open anyway.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveError'
+              examples:
+                sessionEnded:
+                  summary: The session has ended
+                  value:
+                    statusCode: 409
+                    message: Device session "brave-teal-otter" has ended (max_duration). Start a new one.
+                    error: LIVE_SESSION_ENDED
+                    session:
+                      id: brave-teal-otter
+                      live_id: 4182
+                      state: expired
+                      release_reason: max_duration
+                      platform: android
+                      model: pixel-10-api-36
+                      os_version: '36'
+                      locale: null
+                      client_label: e2e
+                      created_at: '2026-11-10T14:00:00.000Z'
+                      started_at: '2026-11-10T14:00:21.000Z'
+                      released_at: '2026-11-10T15:00:21.000Z'
+                      expires_at: null
+                      queue: null
+                      time_remaining_s: null
+                      idle_remaining_s: null
+                      cost_so_far_usd: 1.8
+                      last_crash: null
+                      install:
+                        binary_upload_id: 3f1c9a52-7d4e-4b8a-9c21-6e0f5a2b7d13
+                        status: installed
+                        error: null
+                      warnings: []
+                      monitor_url: https://console.devicecloud.dev/device/brave-teal-otter
+                notYours:
+                  summary: Someone else's session
+                  value:
+                    statusCode: 409
+                    message: 'Session "brave-teal-otter" was started by ann@example.com, not by you. Use your own session (list_devices and `dcd device list` show yours first), or pass force: true (--force on the CLI) if you mean to change this one.'
+                    error: LIVE_NOT_YOURS
+        '429':
+          $ref: '#/components/responses/LiveRateLimited'
+
   /device/sessions/{id}/install:
     parameters:
       - name: id
@@ -5635,6 +5748,12 @@ components:
           maxLength: 500
           description: What the person should do. Leading and trailing spaces are trimmed before the length check.
           example: Enter the 2FA code sent to the test phone, then hand back
+
+    KeepaliveRequest:
+      type: object
+      properties:
+        force:
+          $ref: '#/components/schemas/Force'
 
     HandBackRequest:
       type: object
