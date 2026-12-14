@@ -35,6 +35,8 @@ Each retry runs in the same upload as the original test, so [`dcd status`](dcd-s
 
 If the flow is part of an [`executionOrder`](../configuration/workspace-config.md#executionorder) sequence, the flows after it that failed or never started run again after it.
 
+An AI agent can do the same through the [MCP server](../mcp/connect.md), with the [`dcd_retry_test`](../mcp/tools.md#dcd-retry-test) tool.
+
 ## When a test can't be retried
 
 A test can't be retried when:
