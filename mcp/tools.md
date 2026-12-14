@@ -78,6 +78,9 @@ This tool consumes test credits. It's annotated as destructive so clients can pr
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `flowFile` | string | **Required.** Path to a Maestro `.yaml`/`.yml` flow, or a directory of flows |
+| `framework` | `maestro` \| `e2e` | Experimental. What runs the tests (default `maestro`). With `e2e`, `flowFile` is your e2e project: its folder, or a test file or folder inside it. See [Running e2e tests](#running-e2e-tests) |
+| `target` | string | With `framework: "e2e"`: the target of the e2e config to run, by name. Needed when the config has more than one and none is named after the app's platform |
+| `envFromHost` | string[] | With `framework: "e2e"`: names of environment variables to pass to the run from the MCP server's own environment. Only names listed in the server's `DCD_MCP_ENV_ALLOW` setting can be passed |
 | `appFile` | string | Path to a local app binary — `.apk`, `.app`, or `.zip`. Mutually exclusive with `appBinaryId` |
 | `appBinaryId` | string | ID of a previously uploaded binary. Mutually exclusive with `appFile` |
 | `iosVersion` | string | iOS version, e.g. `26` |
@@ -127,6 +130,28 @@ Set `wait: true` to block instead. The tool polls every 10 seconds up to `waitTi
 ```
 
 This is a cheap way for an agent to confirm it's about to run the flows you expect before it calls the billable path for real.
+
+### Running e2e tests
+
+::: warning
+`framework: "e2e"` is experimental. Its inputs, output and limits may change.
+:::
+
+With `framework: "e2e"` the tool runs an [e2e](https://github.com/e2e-inc/e2e) project instead of Maestro flows. `flowFile` is the project's folder, or a test file or folder inside it. What the project needs and how a run works are on the [e2e Tests](../getting-started/e2e-tests.md) page.
+
+* `maestroVersion`, `configFile` and `excludeFlows` are refused.
+* Results carry `framework: "e2e"`. A `dryRun` returns `{ dryRun, framework, target, versions, tests, upload }`, where `upload` lists the files that would be sent and those left out.
+* The project's tests are listed by its own e2e, which runs the project's config and test files on the machine the MCP server runs on, on a `dryRun` too. That code gets the run's `env` values and none of the server's own environment.
+
+To pass a secret such as a model key without writing it into a tool call, set it in the MCP server's environment, list its name in `DCD_MCP_ENV_ALLOW` (comma-separated), and have the agent name it in `envFromHost`:
+
+```json
+{ "framework": "e2e", "flowFile": "./my-e2e-project", "appFile": "app.apk", "envFromHost": ["OPENAI_API_KEY"] }
+```
+
+A name that isn't in `DCD_MCP_ENV_ALLOW`, or isn't set, fails the call. Without `DCD_MCP_ENV_ALLOW`, no variable can be passed on.
+
+`dcd_list_devices` also returns `e2e`, with the version pairs DeviceCloud runs.
 
 ## dcd_retry_test
 
