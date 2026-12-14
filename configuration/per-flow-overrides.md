@@ -85,7 +85,7 @@ iPhone upload charges that one flow at the advanced rate, and the rest at the st
 
 - You cannot target across platforms in the same upload.
 
-- On the `m1` [runner type](runner-type.md), a flow's device must be on API level 34 to 37. Google Play is available only on `pixel-8` (API 34) and `pixel-10` (API 36, 37), and Generic Tablet isn't available.
+- On the `m1` [runner type](runner-type.md), a flow's device must be on API level 34 to 37. Google Play is available on every [Google Play device](google-play-apis.md#device-availability), and Generic Tablet isn't available.
 
 ### Running a suite across several devices
 

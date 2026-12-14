@@ -25,7 +25,7 @@ Uploads without envelope encryption are deprecated, with no date set yet for ref
 | Date | Removed |
 |------|---------|
 | 14 December 2026 | Maestro 2.2.0. Move to 2.6.1 or newer |
-| 14 December 2026 | Google Play on `cpu1`. Google Play runs moved to `m1` at the same price, except Pixel 7 on API level 34, see [Google Play APIs](../configuration/google-play-apis.md#apple-silicon-m1) |
+| 14 December 2026 | Google Play on `cpu1`. Google Play runs moved to `m1` at the same price, see [Google Play APIs](../configuration/google-play-apis.md#apple-silicon-m1) |
 | 7 December 2026 | The `html-detailed` and `allure` report formats. Runs that still pass them run: `html-detailed` gives the HTML report and `allure` gives none, see [Report formats](../artifacts/artifacts.md#report-formats) |
 | 7 December 2026 | iPhone 16 Pro |
 | 24 November 2026 | iOS 17. iPhone 14 runs iOS 18 |
