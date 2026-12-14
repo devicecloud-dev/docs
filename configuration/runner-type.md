@@ -42,7 +42,7 @@ The `gpu1` runner type was removed on 9 November 2026. Android runs that still p
 * `m4` is iOS only. Choosing it for an Android app is rejected.
 * `cpu1` and `m1` are Android only. On iOS, `m1` is treated as `default` (with a warning), and `cpu1` is rejected.
 * On `m1`, every flow must run on API level 34 to 37. This includes devices chosen per flow or in a [device matrix](device-matrix.md).
-* Google Play is available on `m1` on `pixel-8` (API 34) and `pixel-10` (API 36, 37). See [Google Play APIs](google-play-apis.md#device-availability).
+* Google Play is available on `m1` on every Google Play device. See [Google Play APIs](google-play-apis.md#device-availability).
 * `m1` runs arm64-v8a code only. An APK with native libraries must include arm64-v8a ones, otherwise the run is rejected.
 * Generic Tablet isn't available on `m1`, so don't select it with that runner type.
 
