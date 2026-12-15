@@ -19,7 +19,7 @@
   "devDependencies": {
     "vitepress": "^1.6.4",
     "vitepress-plugin-tabs": "^0.9.1",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.173.1"
   },
   "private": true,
   "engines": {
