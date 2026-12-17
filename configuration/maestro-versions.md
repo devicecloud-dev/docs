@@ -19,6 +19,7 @@ We support these versions of Maestro:
 * 2.12.0
 * 2.12.1
 * 2.13.0
+* 2.14.0
 
 ## Version Selection
 
